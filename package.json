@@ -2,7 +2,6 @@
   "name": "vybe-frontend",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
   "scripts": {
     "dev": "node init && vite",
     "build": "node init && vite build",
@@ -19,6 +18,7 @@
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.15.0",
     "react-spinners": "^0.17.0",
+    "socket.io-client": "^4.8.4",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {

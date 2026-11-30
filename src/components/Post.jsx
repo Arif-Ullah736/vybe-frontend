@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import dp from "../assets/dp.jpg";
 import VideoPlayer from "./VideoPlayer";
 import { GoHeart } from "react-icons/go";
@@ -13,6 +13,7 @@ import { serverUrl } from "../App";
 import { setPostData } from "../redux/postSlice";
 import { setUserData } from "../redux/userSlice";
 import FollowButton from "./FollowButton";
+import { useNavigate } from "react-router-dom";
 
 const Post = ({ post }) => {
   const { userData } = useSelector((state) => state.user);
@@ -20,6 +21,13 @@ const Post = ({ post }) => {
   const [showComment, setShowComment] = useState(false);
   const [message, setMessage] = useState("");
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const openAuthorProfile = () => {
+    if (post.author?.userName) {
+      navigate(`/profile/${post.author.userName}`);
+    }
+  };
 
   //  handle like
   const handleLike = async () => {
@@ -85,7 +93,10 @@ const Post = ({ post }) => {
   return (
     <div className="w-[90%]  flex flex-col gap-[10px] bg-white items-center   shadow-2xl shadow-[#00000058]  rounded-2xl pb-[20px]">
       <div className="w-full h-[80px] flex justify-between items-center px-[10px]">
-        <div className="flex items-center justify-center gap-[20px]">
+        <div
+          className="flex items-center justify-center gap-[20px] cursor-pointer"
+          onClick={openAuthorProfile}
+        >
           <div className="w-[60px] h-[60px] rounded-full border-2 border-black cursor-pointer overflow-hidden">
             <img
               src={post.author?.profileImage || dp}
@@ -93,7 +104,7 @@ const Post = ({ post }) => {
               className="w-full object-cover"
             />
           </div>
-          <div className="font-semibold truncate w-[200px]">
+          <div className="font-semibold truncate w-[200px] cursor-pointer">
             {post.author?.userName}
           </div>
         </div>

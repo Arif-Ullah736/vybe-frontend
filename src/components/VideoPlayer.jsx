@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { IoVolumeHigh } from "react-icons/io5";
 import { IoMdVolumeOff } from "react-icons/io";
 
@@ -19,29 +18,52 @@ const VideoPlayer = ({ media }) => {
     }
   };
 
+  const handleMuteToggle = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const video = videoTag.current;
+    if (!video) return;
+
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+
+    if (!nextMuted) {
+      video.volume = 1;
+      const playPromise = video.play();
+      if (playPromise) {
+        playPromise.catch((error) => {
+          console.log("Unable to play video with sound:", error);
+        });
+      }
+    }
+
+    setMute(nextMuted);
+  };
+
   useEffect(() => {
+    const video = videoTag.current;
+    if (!video) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const video = videoTag.current;
         if (entry.isIntersecting) {
-          video.play();
+          video.play().catch(() => {});
         } else {
           video.pause();
         }
       },
       { threshold: 0.6 },
     );
-    if (videoTag.current) {
-      observer.observe(videoTag.current);
-    }
+
+    observer.observe(video);
+
     return () => {
-      if (videoTag.current) {
-        observer.unobserve(videoTag.current);
-      }
+      observer.unobserve(video);
     };
   }, []);
   return (
-    <div className="h-full  relative cursor-pointer max-w-full rounded-2xl outline-hidden">
+    <div className="h-full relative max-w-full rounded-2xl outline-hidden">
       <video
         src={media}
         autoPlay
@@ -51,16 +73,19 @@ const VideoPlayer = ({ media }) => {
         className="h-full cursor-pointer w-full object-cover rounded-2xl"
         onClick={handleClick}
       />
-      <div
-        className="absolute bottom-[10px] right-[10px]"
-        onClick={() => setMute((prev) => !prev)}
+      <button
+        type="button"
+        aria-label={mute ? "Unmute video" : "Mute video"}
+        className="absolute bottom-2.5 right-2.5 z-50 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 cursor-pointer"
+        onPointerDown={(event) => event.stopPropagation()}
+        onClick={handleMuteToggle}
       >
         {mute ? (
-          <IoMdVolumeOff className="text-white w-[20px] h-[20px] font-semibold " />
+          <IoMdVolumeOff className="text-white w-5 h-5" />
         ) : (
-          <IoVolumeHigh className="text-white w-[20px] h-[20px] font-semibold " />
+          <IoVolumeHigh className="text-white w-5 h-5" />
         )}
-      </div>
+      </button>
     </div>
   );
 };
