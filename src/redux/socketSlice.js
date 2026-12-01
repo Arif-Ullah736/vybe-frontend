@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   socket: null,
-  onlineUsers: null,
+  onlineUsers: [],
 };
 
 const socketSlice = createSlice({

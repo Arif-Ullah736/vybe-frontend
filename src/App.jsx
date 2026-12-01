@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import "./App.css";
 import { Navigate, Route, Routes } from "react-router-dom";
 import SignUp from "./pages/SignUp";
@@ -18,7 +18,6 @@ import Story from "./pages/Story";
 import useGetAllStories from "./hooks/getAllStories";
 import Messages from "./pages/Messages";
 import MessageArea from "./pages/MessageArea";
-import { useEffect } from "react";
 import { io } from "socket.io-client";
 import { setOnlineUsers, setSocket } from "./redux/socketSlice";
 export const serverUrl = "http://localhost:4000";
@@ -29,28 +28,35 @@ function App() {
   useGetAllLoops();
   useGetAllStories();
   const { userData } = useSelector((state) => state.user);
-  const { socket } = useSelector((state) => state.socket);
   const dispatch = useDispatch();
+  const userId = userData?._id;
 
   useEffect(() => {
-    if (userData) {
-      const socketIo = io(serverUrl, {
-        query: {
-          userId: userData._id,
-        },
-      });
-      dispatch(setSocket(socketIo));
-      socketIo.on("getOnlineUsers", (users) => {
-        dispatch(setOnlineUsers(users));
-      });
-      return () => socketIo.close();
-    } else {
-      if (socket) {
-        socket.close();
-        dispatch(setSocket(null));
-      }
+    if (!userId) {
+      dispatch(setSocket(null));
+      dispatch(setOnlineUsers([]));
+      return;
     }
-  }, []);
+
+    const socketIo = io(serverUrl, {
+      query: { userId },
+      withCredentials: true,
+    });
+    const handleOnlineUsers = (users) => dispatch(setOnlineUsers(users));
+
+    socketIo.on("getOnlineUsers", handleOnlineUsers);
+    socketIo.on("connect_error", (error) => {
+      console.error("Socket connection error:", error);
+    });
+    dispatch(setSocket(socketIo));
+
+    return () => {
+      socketIo.off("getOnlineUsers", handleOnlineUsers);
+      socketIo.disconnect();
+      dispatch(setSocket(null));
+      dispatch(setOnlineUsers([]));
+    };
+  }, [userId, dispatch]);
   return (
     <Routes>
       <Route
