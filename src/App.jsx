@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import SignUp from "./pages/SignUp";
 import SignIn from "./pages/SignIn";
 import ForgotPassword from "./pages/ForgotPassword";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Home from "./pages/Home";
 import useGetCurrentUser from "./hooks/GetCurrentUser";
 import useGetSuggestedUsers from "./hooks/GetSuggestedUsers";
@@ -18,7 +18,9 @@ import Story from "./pages/Story";
 import useGetAllStories from "./hooks/getAllStories";
 import Messages from "./pages/Messages";
 import MessageArea from "./pages/MessageArea";
-
+import { useEffect } from "react";
+import { io } from "socket.io-client";
+import { setSocket } from "./redux/socketSlice";
 export const serverUrl = "http://localhost:4000";
 function App() {
   useGetCurrentUser();
@@ -27,6 +29,25 @@ function App() {
   useGetAllLoops();
   useGetAllStories();
   const { userData } = useSelector((state) => state.user);
+  const { socket } = useSelector((state) => state.socket);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (userData) {
+      const socketIo = io(serverUrl, {
+        query: {
+          userId: userData._id,
+        },
+      });
+      dispatch(setSocket(socketIo));
+      return () => socketIo.close();
+    } else {
+      if (socket) {
+        socket.close();
+        dispatch(setSocket(null));
+      }
+    }
+  }, []);
   return (
     <Routes>
       <Route
