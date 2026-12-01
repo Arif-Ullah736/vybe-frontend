@@ -20,7 +20,7 @@ import Messages from "./pages/Messages";
 import MessageArea from "./pages/MessageArea";
 import { useEffect } from "react";
 import { io } from "socket.io-client";
-import { setSocket } from "./redux/socketSlice";
+import { setOnlineUsers, setSocket } from "./redux/socketSlice";
 export const serverUrl = "http://localhost:4000";
 function App() {
   useGetCurrentUser();
@@ -40,6 +40,9 @@ function App() {
         },
       });
       dispatch(setSocket(socketIo));
+      socketIo.on("getOnlineUsers", (users) => {
+        dispatch(setOnlineUsers(users));
+      });
       return () => socketIo.close();
     } else {
       if (socket) {

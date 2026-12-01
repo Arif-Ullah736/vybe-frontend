@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   socket: null,
+  onlineUsers: null,
 };
 
 const socketSlice = createSlice({
@@ -11,9 +12,13 @@ const socketSlice = createSlice({
     setSocket: (state, action) => {
       state.socket = action.payload;
     },
+
+    setOnlineUsers: (state, action) => {
+      state.onlineUsers = action.payload;
+    },
   },
 });
 
-export const { setSocket } = socketSlice.actions;
+export const { setSocket, setOnlineUsers } = socketSlice.actions;
 
 export default socketSlice.reducer;
