@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   selectedUser: null,
+  preChatUsers: [],
 };
 
 const messageSlice = createSlice({
@@ -11,9 +12,12 @@ const messageSlice = createSlice({
     setSelectedUser: (state, action) => {
       state.selectedUser = action.payload;
     },
+    setPreChatUsers: (state, action) => {
+      state.preChatUsers = action.payload;
+    },
   },
 });
 
-export const { setSelectedUser } = messageSlice.actions;
+export const { setSelectedUser, setPreChatUsers } = messageSlice.actions;
 
 export default messageSlice.reducer;
