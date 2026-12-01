@@ -45,7 +45,7 @@ const OnlineUsers = () => {
                 <img
                   src={user.profileImage || dp}
                   alt=""
-                  className="h-full w-full rounded-full border-2 border-green-500 object-cover"
+                  className="h-full w-full rounded-full object-cover"
                 />
                 <span
                   className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-black bg-green-500"
