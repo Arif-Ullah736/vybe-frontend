@@ -34,7 +34,15 @@ const LoopsCard = ({ loop }) => {
       );
 
       if (result.data.success) {
-        // Update the specific loop's likes in Redux
+        const updatedLoop = result.data.data;
+        if (updatedLoop?.likes) {
+          const updatedLoops = loopData.map((item) =>
+            item._id === loop._id ? updatedLoop : item,
+          );
+          dispatch(setLoopData(updatedLoops));
+          return;
+        }
+
         const updatedLoops = loopData.map((p) =>
           p._id === loop._id
             ? {

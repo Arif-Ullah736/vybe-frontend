@@ -21,6 +21,8 @@ import Messages from "./pages/Messages";
 import MessageArea from "./pages/MessageArea";
 import { io } from "socket.io-client";
 import { setOnlineUsers, setSocket } from "./redux/socketSlice";
+import { applyPostComments, applyPostLike } from "./redux/postSlice";
+import { applyLoopComments, applyLoopLike } from "./redux/loopSlice";
 export const serverUrl = "http://localhost:4000";
 function App() {
   useGetCurrentUser();
@@ -46,8 +48,16 @@ function App() {
       withCredentials: true,
     });
     const handleOnlineUsers = (users) => dispatch(setOnlineUsers(users));
+    const handlePostLike = (payload) => dispatch(applyPostLike(payload));
+    const handleLoopLike = (payload) => dispatch(applyLoopLike(payload));
+    const handlePostComment = (payload) => dispatch(applyPostComments(payload));
+    const handleLoopComment = (payload) => dispatch(applyLoopComments(payload));
 
     socketIo.on("getOnlineUsers", handleOnlineUsers);
+    socketIo.on("postLiked", handlePostLike);
+    socketIo.on("loopLiked", handleLoopLike);
+    socketIo.on("postCommented", handlePostComment);
+    socketIo.on("loopCommented", handleLoopComment);
     socketIo.on("connect_error", (error) => {
       console.error("Socket connection error:", error);
     });
@@ -55,6 +65,10 @@ function App() {
 
     return () => {
       socketIo.off("getOnlineUsers", handleOnlineUsers);
+      socketIo.off("postLiked", handlePostLike);
+      socketIo.off("loopLiked", handleLoopLike);
+      socketIo.off("postCommented", handlePostComment);
+      socketIo.off("loopCommented", handleLoopComment);
       socketIo.disconnect();
       dispatch(setSocket(null));
       dispatch(setOnlineUsers([]));

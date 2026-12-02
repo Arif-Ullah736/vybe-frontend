@@ -69,9 +69,11 @@ const Messages = () => {
                     <span className="block truncate font-semibold">
                       {user.userName || user.name}
                     </span>
-                    <span className="block truncate text-sm text-gray-400">
-                      {user.name}
-                    </span>
+                    {isOnline && (
+                      <span className="block truncate text-sm font-medium text-green-300">
+                        Active now
+                      </span>
+                    )}
                   </span>
                 </button>
               );

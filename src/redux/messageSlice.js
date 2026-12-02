@@ -15,9 +15,22 @@ const messageSlice = createSlice({
     setPreChatUsers: (state, action) => {
       state.preChatUsers = action.payload;
     },
+    promotePreChatUser: (state, action) => {
+      const user = action.payload;
+      if (!user?._id) return;
+
+      const remainingUsers = state.preChatUsers.filter(
+        (chatUser) => String(chatUser._id) !== String(user._id),
+      );
+      state.preChatUsers = [user, ...remainingUsers];
+    },
   },
 });
 
-export const { setSelectedUser, setPreChatUsers } = messageSlice.actions;
+export const {
+  setSelectedUser,
+  setPreChatUsers,
+  promotePreChatUser,
+} = messageSlice.actions;
 
 export default messageSlice.reducer;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { FaArrowLeft, FaImage } from "react-icons/fa";
 import { IoSend } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
@@ -8,8 +8,10 @@ import dp from "../assets/dp.jpg";
 import { serverUrl } from "../App";
 import SenderMessage from "../components/SenderMessage";
 import ReceiverMessage from "../components/ReceiverMessage";
+import { promotePreChatUser } from "../redux/messageSlice";
 
 const MessageArea = () => {
+  const dispatch = useDispatch();
   const { selectedUser } = useSelector((state) => state.message);
   const { userData } = useSelector((state) => state.user);
   const [messages, setMessages] = useState([]);
@@ -73,6 +75,7 @@ const MessageArea = () => {
         ...previousMessages,
         response.data.data,
       ]);
+      dispatch(promotePreChatUser(selectedUser));
       setText("");
       removeSelectedImage();
     } catch (error) {
