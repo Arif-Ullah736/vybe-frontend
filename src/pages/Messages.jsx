@@ -5,7 +5,7 @@ import OnlineUsers from "../components/OnlineUsers";
 import dp from "../assets/dp.jpg";
 import { setSelectedUser } from "../redux/messageSlice";
 
-const Messages = () => {
+const Messages = ({ compactPanel = false }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { preChatUsers } = useSelector((state) => state.message);
@@ -26,17 +26,19 @@ const Messages = () => {
         />
         <h1 className="text-[22px] font-semibold text-white">Messages</h1>
       </div>
-      <OnlineUsers />
+      <OnlineUsers showHeading={!compactPanel} />
       <section
         className="flex min-h-0 flex-1 flex-col px-5"
-        aria-labelledby="recent-chats-heading"
+        aria-labelledby={compactPanel ? undefined : "recent-chats-heading"}
       >
-        <h2
-          id="recent-chats-heading"
-          className="mb-4 text-lg font-semibold text-white"
-        >
-          Recent chats
-        </h2>
+        {!compactPanel && (
+          <h2
+            id="recent-chats-heading"
+            className="mb-4 text-lg font-semibold text-white"
+          >
+            Recent chats
+          </h2>
+        )}
         {preChatUsers.length === 0 ? (
           <p className="text-sm text-gray-400">No previous chats yet.</p>
         ) : (

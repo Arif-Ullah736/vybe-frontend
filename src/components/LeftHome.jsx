@@ -29,7 +29,7 @@ const LeftHome = () => {
       <div className="w-full h-[100px] flex items-center justify-between p-[20px] ">
         <img src={logo5} alt="" className="w-[80px] " />
         <div>
-          <NotificationBell />
+          <NotificationBell desktopPanel />
         </div>
       </div>
 

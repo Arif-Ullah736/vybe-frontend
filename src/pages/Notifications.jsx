@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-import { IoCheckmarkDoneSharp, IoTrashOutline } from "react-icons/io5";
+import { IoTrashOutline } from "react-icons/io5";
 import dp from "../assets/dp.jpg";
 import { serverUrl } from "../App";
 import {
@@ -31,6 +31,32 @@ const Notifications = () => {
   );
   const [actionError, setActionError] = useState("");
 
+  useEffect(() => {
+    if (unreadCount === 0) return;
+
+    let cancelled = false;
+    const markAllRead = async () => {
+      try {
+        await axios.patch(
+          `${serverUrl}/api/v1/notification/read-all`,
+          {},
+          { withCredentials: true },
+        );
+        if (!cancelled) dispatch(markAllNotificationsRead());
+      } catch (requestError) {
+        if (!cancelled) {
+          console.error("Mark all notifications read error:", requestError);
+          setActionError("Unable to mark notifications as read.");
+        }
+      }
+    };
+
+    markAllRead();
+    return () => {
+      cancelled = true;
+    };
+  }, [dispatch, unreadCount]);
+
   const markRead = async (notification) => {
     if (notification.isRead) return true;
 
@@ -54,21 +80,6 @@ const Notifications = () => {
     const updated = await markRead(notification);
     if (updated && notification.sender?.userName) {
       navigate(`/profile/${encodeURIComponent(notification.sender.userName)}`);
-    }
-  };
-
-  const handleMarkAllRead = async () => {
-    setActionError("");
-    try {
-      await axios.patch(
-        `${serverUrl}/api/v1/notification/read-all`,
-        {},
-        { withCredentials: true },
-      );
-      dispatch(markAllNotificationsRead());
-    } catch (requestError) {
-      console.error("Mark all notifications read error:", requestError);
-      setActionError("Unable to update notifications. Please try again.");
     }
   };
 
@@ -101,16 +112,6 @@ const Notifications = () => {
             </button>
             <h1 className="text-2xl font-semibold">Notifications</h1>
           </div>
-          {unreadCount > 0 && (
-            <button
-              type="button"
-              onClick={handleMarkAllRead}
-              className="flex items-center gap-2 text-sm text-green-300 hover:text-green-200"
-            >
-              <IoCheckmarkDoneSharp className="h-5 w-5" />
-              Mark all read
-            </button>
-          )}
         </header>
 
         {actionError && (
@@ -156,12 +157,11 @@ const Notifications = () => {
                         className="h-12 w-12 shrink-0 rounded-full object-cover"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-sm">
-                          <span className="font-semibold">{senderName}</span>{" "}
-                          {getNotificationText(notification)}
+                        <span className="block truncate text-sm font-semibold">
+                          {senderName}
                         </span>
-                        <span className="mt-1 block text-xs text-gray-400">
-                          {new Date(notification.createdAt).toLocaleString()}
+                        <span className="block truncate text-sm text-gray-400">
+                          {getNotificationText(notification)}
                         </span>
                       </span>
                       {!notification.isRead && (

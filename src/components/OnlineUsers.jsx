@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import dp from "../assets/dp.jpg";
 import { setSelectedUser } from "../redux/messageSlice";
 
-const OnlineUsers = () => {
+const OnlineUsers = ({ showHeading = true }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const onlineUserIds = useSelector((state) => state.socket.onlineUsers);
@@ -19,13 +19,18 @@ const OnlineUsers = () => {
   };
 
   return (
-    <section className="w-full px-5" aria-labelledby="online-users-heading">
-      <h2
-        id="online-users-heading"
-        className="mb-4 text-lg font-semibold text-white"
-      >
-        Online now
-      </h2>
+    <section
+      className="w-full px-5"
+      aria-labelledby={showHeading ? "online-users-heading" : undefined}
+    >
+      {showHeading && (
+        <h2
+          id="online-users-heading"
+          className="mb-4 text-lg font-semibold text-white"
+        >
+          Online now
+        </h2>
+      )}
 
       {suggestedUsers === null ? (
         <p className="text-sm text-gray-400">Loading online users...</p>
