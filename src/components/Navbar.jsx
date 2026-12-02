@@ -1,10 +1,9 @@
-import React from "react";
 import { IoHomeSharp } from "react-icons/io5";
 import { ImSearch } from "react-icons/im";
 import { RxVideo } from "react-icons/rx";
 import { PiCalendarPlusBold } from "react-icons/pi";
 import dp from "../assets/dp.jpg";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 const Navbar = () => {
   const navigate = useNavigate();
@@ -19,9 +18,14 @@ const Navbar = () => {
         <IoHomeSharp />
       </div>
 
-      <div className="text-white w-[25px]  h-[25px] cursor-pointer">
-        <ImSearch />
-      </div>
+      <Link
+        to="/search"
+        aria-label="Search"
+        title="Search"
+        className="flex h-10 w-10 items-center justify-center text-white"
+      >
+        <ImSearch className="h-5 w-5" />
+      </Link>
 
       <div
         className="text-white w-[25px]  h-[25px] cursor-pointer

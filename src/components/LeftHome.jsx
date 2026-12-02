@@ -1,12 +1,11 @@
-import React from "react";
 import logo5 from "../assets/logo5.png";
-import { FaRegHeart } from "react-icons/fa";
 import dp from "../assets/dp.jpg";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { serverUrl } from "../App";
 import { setUserData } from "../redux/userSlice";
 import OtherUser from "./OtherUser";
+import NotificationBell from "./NotificationBell";
 
 const LeftHome = () => {
   const { userData, suggestedUsers } = useSelector((state) => state.user);
@@ -30,7 +29,7 @@ const LeftHome = () => {
       <div className="w-full h-[100px] flex items-center justify-between p-[20px] ">
         <img src={logo5} alt="" className="w-[80px] " />
         <div>
-          <FaRegHeart className="text-white w-[25px] h-[25px]" />
+          <NotificationBell />
         </div>
       </div>
 

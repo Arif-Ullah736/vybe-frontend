@@ -1,8 +1,7 @@
-import React from "react";
-import { FaRegHeart } from "react-icons/fa";
 import logo5 from "../assets/logo5.png";
 import StoryDp from "./StoryDp";
 import Navbar from "./Navbar";
+import NotificationBell from "./NotificationBell";
 import { useSelector } from "react-redux";
 import Post from "./Post";
 import { MdOutlineMessage } from "react-icons/md";
@@ -20,7 +19,7 @@ const Feed = () => {
       <div className="w-full h-[100px] flex items-center justify-between p-[20px] lg:hidden">
         <img src={logo5} alt="" className="w-[80px] " />
         <div className="flex items-center gap-[10px]">
-          <FaRegHeart className="text-white w-[25px] h-[25px]" />
+          <NotificationBell />
           <MdOutlineMessage
             className="text-white w-[25px] h-[25px]"
             onClick={() => navigate("/messages")}

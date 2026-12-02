@@ -17,12 +17,16 @@ import Loops from "./pages/Loops";
 import useGetAllLoops from "./hooks/getAllLoops";
 import Story from "./pages/Story";
 import useGetAllStories from "./hooks/getAllStories";
+import useGetNotifications from "./hooks/GetNotifications";
 import Messages from "./pages/Messages";
 import MessageArea from "./pages/MessageArea";
+import Search from "./pages/Search";
+import Notifications from "./pages/Notifications";
 import { io } from "socket.io-client";
 import { setOnlineUsers, setSocket } from "./redux/socketSlice";
 import { applyPostComments, applyPostLike } from "./redux/postSlice";
 import { applyLoopComments, applyLoopLike } from "./redux/loopSlice";
+import { addNotification } from "./redux/notificationSlice";
 export const serverUrl = "http://localhost:4000";
 function App() {
   useGetCurrentUser();
@@ -32,6 +36,7 @@ function App() {
   useGetAllLoops();
   useGetAllStories();
   useGetPreChatUsers();
+  useGetNotifications();
   const { userData } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const userId = userData?._id;
@@ -52,12 +57,15 @@ function App() {
     const handleLoopLike = (payload) => dispatch(applyLoopLike(payload));
     const handlePostComment = (payload) => dispatch(applyPostComments(payload));
     const handleLoopComment = (payload) => dispatch(applyLoopComments(payload));
+    const handleNewNotification = (notification) =>
+      dispatch(addNotification(notification));
 
     socketIo.on("getOnlineUsers", handleOnlineUsers);
     socketIo.on("postLiked", handlePostLike);
     socketIo.on("loopLiked", handleLoopLike);
     socketIo.on("postCommented", handlePostComment);
     socketIo.on("loopCommented", handleLoopComment);
+    socketIo.on("newNotification", handleNewNotification);
     socketIo.on("connect_error", (error) => {
       console.error("Socket connection error:", error);
     });
@@ -69,6 +77,7 @@ function App() {
       socketIo.off("loopLiked", handleLoopLike);
       socketIo.off("postCommented", handlePostComment);
       socketIo.off("loopCommented", handleLoopComment);
+      socketIo.off("newNotification", handleNewNotification);
       socketIo.disconnect();
       dispatch(setSocket(null));
       dispatch(setOnlineUsers([]));
@@ -121,6 +130,14 @@ function App() {
       <Route
         path="/messages"
         element={userData ? <Messages /> : <Navigate to={"/signin"} />}
+      />
+      <Route
+        path="/search"
+        element={userData ? <Search /> : <Navigate to={"/signin"} />}
+      />
+      <Route
+        path="/notifications"
+        element={userData ? <Notifications /> : <Navigate to={"/signin"} />}
       />
       <Route
         path="/messageArea"

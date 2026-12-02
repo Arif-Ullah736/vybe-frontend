@@ -5,6 +5,7 @@ import loopSlice from "./loopSlice";
 import storySlice from "./storySlice";
 import messageSlice from "./messageSlice";
 import socketSlice from "./socketSlice";
+import notificationSlice from "./notificationSlice";
 
 const store = configureStore({
   reducer: {
@@ -14,6 +15,7 @@ const store = configureStore({
     story: storySlice,
     message: messageSlice,
     socket: socketSlice,
+    notification: notificationSlice,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

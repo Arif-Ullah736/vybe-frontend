@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   userData: null,
   suggestedUsers: null,
+  searchResults: [],
   profileData: null,
   following: [],
 };
@@ -17,6 +18,10 @@ const userSlice = createSlice({
 
     setSuggestedUsers: (state, action) => {
       state.suggestedUsers = action.payload;
+    },
+
+    setSearchResults: (state, action) => {
+      state.searchResults = action.payload;
     },
 
     setProfileData: (state, action) => {
@@ -41,6 +46,7 @@ const userSlice = createSlice({
 export const {
   setUserData,
   setSuggestedUsers,
+  setSearchResults,
   setProfileData,
   setFollowing,
   toggleFollow,
