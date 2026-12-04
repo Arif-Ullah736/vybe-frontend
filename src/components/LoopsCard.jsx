@@ -138,7 +138,7 @@ const LoopsCard = ({ loop }) => {
     };
   }, []);
   return (
-    <div className="w-full lg:w-[480px] lg:mx-auto h-screen flex items-center justify-center bg-black relative overflow-hidden">
+    <div className="w-full sm:max-w-[480px] sm:mx-auto h-[100dvh] flex items-center justify-center bg-[#08080d] relative overflow-hidden">
       {showHeart && (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 heart-animation z-50 pointer-events-none">
           <GoHeartFill className="w-[120px] h-[120px] text-red-500 drop-shadow-2xl filter" />
@@ -242,7 +242,7 @@ const LoopsCard = ({ loop }) => {
           onClick={() => setShowComment(false)}
         >
           <div
-            className="fixed bottom-0 left-0 w-full lg:w-[480px] lg:left-1/2 lg:-translate-x-1/2 h-[70%] bg-black border-t border-gray-700 flex flex-col z-[1000] rounded-t-2xl"
+            className="fixed bottom-0 left-0 w-full lg:w-[480px] lg:left-1/2 lg:-translate-x-1/2 h-[70%] bg-[#111119] border-t border-white/10 flex flex-col z-[1000] rounded-t-3xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}

@@ -98,7 +98,7 @@ const Notifications = () => {
   };
 
   return (
-    <main className="min-h-screen bg-black px-4 text-white sm:px-6">
+    <main className="vybe-page min-h-screen bg-[#09090f] px-4 text-white sm:px-6">
       <div className="mx-auto w-full max-w-2xl">
         <header className="flex min-h-20 items-center justify-between gap-4 border-b border-gray-800">
           <div className="flex items-center gap-4">
@@ -142,8 +142,8 @@ const Notifications = () => {
                 return (
                   <li
                     key={notification._id}
-                    className={`flex items-center gap-3 py-4 ${
-                      notification.isRead ? "" : "bg-gray-900/60"
+                    className={`flex items-center gap-3 py-4 border-b border-white/5 transition-colors hover:bg-white/5 ${
+                      notification.isRead ? "" : "bg-violet-500/5"
                     }`}
                   >
                     <button
@@ -175,7 +175,7 @@ const Notifications = () => {
                       type="button"
                       onClick={() => handleDelete(notification._id)}
                       aria-label={`Delete notification from ${senderName}`}
-                      className="shrink-0 p-2 text-gray-400 hover:text-red-400"
+                      className="shrink-0 rounded-full p-2 text-gray-400 hover:bg-red-500/10 hover:text-red-400"
                     >
                       <IoTrashOutline className="h-5 w-5" />
                     </button>

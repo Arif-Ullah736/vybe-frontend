@@ -53,7 +53,7 @@ const Upload = () => {
         },
       );
       console.log("result : ", result);
-      dispatch(setPostData([...postData, result.data]));
+      dispatch(setPostData([result.data.data, ...postData]));
       setLoading(false);
       navigate("/");
     } catch (err) {
@@ -123,7 +123,7 @@ const Upload = () => {
   };
 
   return (
-    <div className="w-full h-screen flex items-center flex-col bg-black pb-10 ">
+    <div className="vybe-page w-full min-h-screen flex items-center flex-col bg-[#09090f] pb-10 overflow-x-hidden">
       <div className="  w-full h-[80px] flex items-center gap-[20px] px-[20px]">
         <FaArrowLeft
           className="w-[25px] h-[25px] cursor-pointer  text-white"
@@ -132,24 +132,24 @@ const Upload = () => {
         <h1 className="text-white text-[22px] font-semibold">Upload Media</h1>
       </div>
 
-      <div className="w-[90%] max-w-[600px] h-[80px] bg-white  rounded-full flex justify-around items-center gap-[10px]">
+      <div className="w-[90%] max-w-[600px] h-[68px] bg-[#171720] border border-white/10 rounded-full flex justify-around items-center gap-2 p-1.5 shadow-lg shadow-black/20">
         {/* post  */}
         <div
-          className={`  ${uploadType === "post" ? "bg-black text-white" : ""} w-[28%] h-[80%]  flex justify-center items-center text-[19px] font-semibold hover:bg-black rounded-full hover:text-white cursor-pointer hover:shadow-2xl hover:shadow-black`}
+          className={`${uploadType === "post" ? "vybe-primary" : "text-gray-400 hover:text-white"} flex-1 h-full flex justify-center items-center text-sm sm:text-base font-semibold rounded-full cursor-pointer`}
           onClick={() => setUploadType("post")}
         >
           Post
         </div>
-        .{/* story  */}
+        {/* story  */}
         <div
-          className={`  ${uploadType === "story" ? "bg-black text-white" : ""} w-[28%] h-[80%]  flex justify-center items-center text-[19px] font-semibold hover:bg-black rounded-full hover:text-white cursor-pointer hover:shadow-2xl hover:shadow-black`}
+          className={`${uploadType === "story" ? "vybe-primary" : "text-gray-400 hover:text-white"} flex-1 h-full flex justify-center items-center text-sm sm:text-base font-semibold rounded-full cursor-pointer`}
           onClick={() => setUploadType("story")}
         >
           Story
         </div>
         {/* loop  */}
         <div
-          className={`  ${uploadType === "loop" ? "bg-black text-white" : ""} w-[28%] h-[80%]  flex justify-center items-center text-[19px] font-semibold hover:bg-black rounded-full hover:text-white cursor-pointer hover:shadow-2xl hover:shadow-black`}
+          className={`${uploadType === "loop" ? "vybe-primary" : "text-gray-400 hover:text-white"} flex-1 h-full flex justify-center items-center text-sm sm:text-base font-semibold rounded-full cursor-pointer`}
           onClick={() => setUploadType("loop")}
         >
           Loop
@@ -159,7 +159,7 @@ const Upload = () => {
       {/* upload media section */}
       {!frontEndMedia && (
         <div
-          className="w-[80%] max-w-[500px] h-[250px] bg-[#0e1316] bg-gray-800  border-2 flex flex-col items-center justify-center gap-[8px] mt-[15vh] rounded-2xl  cursor-pointer hover:bg-[#353a3d]  "
+          className="w-[90%] max-w-[500px] h-[220px] sm:h-[250px] bg-[#12121a] border border-dashed border-white/20 flex flex-col items-center justify-center gap-2 mt-6 sm:mt-[15vh] rounded-3xl cursor-pointer hover:border-violet-400/60 hover:bg-[#171720]"
           onClick={() => mediaInput.current.click()}
         >
           <input
@@ -180,7 +180,7 @@ const Upload = () => {
       )}
 
       {frontEndMedia && (
-        <div className="w-[80%] max-w-[500px] h-[250px] flex flex-col items-center justify-center mt-[15vh]">
+        <div className="w-[90%] max-w-[500px] h-[250px] flex flex-col items-center justify-center mt-6 sm:mt-[15vh]">
           {mediaType === "image" && (
             <div className="w-[80%] max-w-[500px] h-[250px] flex flex-col items-center justify-center mt-[5vh]">
               <img
@@ -193,7 +193,7 @@ const Upload = () => {
                   type="text"
                   value={caption}
                   placeholder="Write  caption..."
-                  className="w-full border-b-gray-400 border-b-2 outline-none px-[10px] py-[5px] text-white mt-[20px] "
+                  className="vybe-input w-full rounded-xl outline-none px-3 py-2 text-white placeholder:text-gray-500 mt-5"
                   onChange={(e) => setCaption(e.target.value)}
                 />
               )}
@@ -208,7 +208,7 @@ const Upload = () => {
                   type="text"
                   value={caption}
                   placeholder="Write  caption..."
-                  className="w-full border-b-gray-400 border-b-2 outline-none px-[10px] py-[5px] text-white mt-[20px] "
+                  className="vybe-input w-full rounded-xl outline-none px-3 py-2 text-white placeholder:text-gray-500 mt-5"
                   onChange={(e) => setCaption(e.target.value)}
                 />
               )}
@@ -218,7 +218,7 @@ const Upload = () => {
       )}
       {frontEndMedia && (
         <button
-          className="bg-white   font-semibold py-[5px] px-[10px] w-[60%] max-w-[400px]  h-[50px]  rounded-2xl cursor-pointer mt-[50px]"
+          className="vybe-primary font-semibold py-[5px] px-[10px] w-[60%] max-w-[400px] h-[50px] rounded-2xl cursor-pointer mt-[50px]"
           onClick={handleUpload}
         >
           {loading ? (

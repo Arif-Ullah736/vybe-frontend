@@ -5,7 +5,7 @@ import RightHome from "../components/RightHome";
 
 const Home = () => {
   return (
-    <div className="w-full flex items-center justify-center">
+    <div className="vybe-page w-full min-w-0 min-h-screen flex items-start justify-center">
       <LeftHome />
       <Feed />
       <RightHome />

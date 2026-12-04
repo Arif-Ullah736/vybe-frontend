@@ -73,10 +73,10 @@ const SignIn = () => {
   };
 
   return (
-    <div className="w-full h-screen bg-gradient-to-b from-black to-gray-900 flex justify-center items-center">
-      <div className="w-[90%] lg:max-w-[60%] h-[550px] bg-white rounded-2xl flex items-center justify-center overflow-hidden border-2 border-[#1a1f23]">
+    <div className="vybe-page w-full min-h-screen bg-gradient-to-b from-black to-gray-900 flex justify-center items-center px-4 py-4">
+      <div className="w-full max-w-[1100px] h-[min(550px,calc(100vh-32px))] min-h-[480px] bg-white rounded-3xl flex items-center justify-center overflow-hidden border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
         {/* form div */}
-        <div className="w-full lg:w-[50%] h-full bg-white flex flex-col items-center justify-center p-[10px] gap-[20px]">
+        <div className="w-full lg:w-[50%] h-full bg-white text-gray-900 flex flex-col items-center justify-center p-[10px] gap-[20px]">
           <div className="flex items-center justify-center text-[20px] gap-[10px] font-semibold mt-[40px]">
             <span>Sign in to</span>
             <img src={logo} alt="" className="w-[70px]" />
@@ -94,7 +94,7 @@ const SignIn = () => {
                 setEmail(e.target.value);
                 setErrors({ ...errors, email: "" });
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
 
             <label
@@ -130,7 +130,7 @@ const SignIn = () => {
                 setPassword(e.target.value);
                 setErrors({ ...errors, password: "" });
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
 
             {/* Eye Icon */}
@@ -179,7 +179,7 @@ const SignIn = () => {
           <button
             onClick={handleSignIn}
             disabled={loading}
-            className="w-[70%] px-[20px] py-[10px] bg-black text-white font-semibold h-[50px] cursor-pointer rounded-2xl"
+            className="vybe-primary w-[70%] px-[20px] py-[10px] font-semibold h-[50px] cursor-pointer rounded-2xl"
           >
             {loading ? <ClipLoader size={30} color="white" /> : "Sign In"}
           </button>
@@ -196,7 +196,7 @@ const SignIn = () => {
         </div>
 
         {/* logo div (UNCHANGED) */}
-        <div className="md:w-[50%] h-full hidden lg:flex justify-center items-center bg-[#000000] flex-col gap-[10px] text-white text-[16px] font-semibold rounded-l-[30px] shadow-2xl shadow-black">
+        <div className="md:w-[50%] h-full hidden lg:flex justify-center items-center bg-gradient-to-br from-[#17111f] via-[#09090d] to-[#1d1018] flex-col gap-[10px] text-white text-[16px] font-semibold rounded-l-[30px] shadow-2xl shadow-black">
           <img src={whiteLogo} alt="" className="w-[40%]" />
           <p>Not Jsut A Platform, Its A VYBE</p>
         </div>

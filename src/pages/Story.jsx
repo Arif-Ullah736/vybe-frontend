@@ -31,7 +31,7 @@ const Story = () => {
   }, [userName]);
 
   return (
-    <div className="w-full h-screen bg-black  flex justify-center  items-center">
+    <div className="vybe-page w-full h-screen bg-[#08080d] flex justify-center items-center">
       <StoryCard story={storyData} />
     </div>
   );

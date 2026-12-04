@@ -6,6 +6,8 @@ import { serverUrl } from "../App";
 import { setUserData } from "../redux/userSlice";
 import OtherUser from "./OtherUser";
 import NotificationBell from "./NotificationBell";
+import { Link } from "react-router-dom";
+import { FiLogOut } from "react-icons/fi";
 
 const LeftHome = () => {
   const { userData, suggestedUsers } = useSelector((state) => state.user);
@@ -14,9 +16,11 @@ const LeftHome = () => {
 
   const handleLogOut = async () => {
     try {
-      const result = await axios.get(`${serverUrl}/api/v1/auth/signout`, {
-        withCredentials: true,
-      });
+      const result = await axios.post(
+        `${serverUrl}/api/v1/auth/signout`,
+        {},
+        { withCredentials: true },
+      );
       dispatch(setUserData(null));
       console.log(result.data);
     } catch (error) {
@@ -25,7 +29,7 @@ const LeftHome = () => {
   };
 
   return (
-    <div className="w-[25%] hidden lg:block min-h-[100vh] bg-black border-r-2 border-gray-900">
+    <div className="hidden xl:block xl:w-1/4 min-h-screen bg-[#0b0b11]/90 border-r border-white/10">
       <div className="w-full h-[100px] flex items-center justify-between p-[20px] ">
         <img src={logo5} alt="" className="w-[80px] " />
         <div>
@@ -34,31 +38,39 @@ const LeftHome = () => {
       </div>
 
       {/* user profile  */}
-      <div className="flex  justify-between items-center  gap-[10px] px-[10px] border-2 border-b-gray-900 py-[10px]">
-        <div className="flex items-center gap-[10px]">
-          <div className="w-[70px] h-[70px] rounded-full border-2 border-black cursor-pointer overflow-hidden">
-            <img
-              src={userData?.profileImage || dp}
-              alt=""
-              className="w-full object-cover"
-            />
+      <div className="flex justify-between items-center gap-[10px] px-[10px] border-b border-white/10 py-[10px]">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="w-[70px] h-[70px] shrink-0 rounded-full border-2 border-black cursor-pointer overflow-hidden">
+            <Link
+              to={`/profile/${encodeURIComponent(userData?.userName || "")}`}
+              aria-label="Open your profile"
+              className="block h-full w-full"
+            >
+              <img
+                src={userData?.profileImage || dp}
+                alt=""
+                className="w-full object-cover"
+              />
+            </Link>
           </div>
-          <div>
-            <div className="text-[18px] text-white font-semibold">
+          <div className="min-w-0">
+            <div className="truncate text-[18px] text-white font-semibold">
               {userData?.userName}
             </div>
-            <div className="text-[15px] text-gray-400 font-semibold">
+            <div className="truncate text-[15px] text-gray-400 font-semibold">
               {userData?.name}
             </div>
           </div>
         </div>
 
-        <div
+        <button
+          type="button"
           onClick={handleLogOut}
-          className="text-blue-500 font-semibold cursor-pointer"
+          className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-rose-400/20 bg-rose-500/10 px-3 py-2 text-sm font-semibold text-rose-300 transition-colors hover:border-rose-400/40 hover:bg-rose-500/20 hover:text-rose-200 focus-visible:outline-2 focus-visible:outline-rose-400"
         >
-          Log Out{" "}
-        </div>
+          <FiLogOut className="h-4 w-4" aria-hidden="true" />
+          Log out
+        </button>
       </div>
 
       {/* suggested users */}

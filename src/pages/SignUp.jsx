@@ -75,10 +75,10 @@ const SignUp = () => {
   };
 
   return (
-    <div className="w-full h-screen bg-gradient-to-b from-black to-gray-900 flex justify-center items-center">
-      <div className="w-[90%] lg:max-w-[60%] h-[550px] bg-white rounded-2xl flex items-center justify-center overflow-hidden border-2 border-[#1a1f23]">
+    <div className="vybe-page w-full min-h-screen bg-gradient-to-b from-black to-gray-900 flex justify-center items-center px-4 py-4">
+      <div className="w-full max-w-[1100px] h-[min(550px,calc(100vh-32px))] min-h-[480px] bg-white rounded-3xl flex items-center justify-center overflow-y-auto border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
         {/* form div */}
-        <div className="w-full lg:w-[50%] h-full bg-white flex flex-col items-center p-[10px] gap-[20px]">
+        <div className="w-full lg:w-[50%] h-full bg-white text-gray-900 flex flex-col items-center p-[10px] gap-[20px]">
           <div className="flex items-center justify-center text-[20px] gap-[10px] font-semibold mt-[20px]">
             <span>Sign up to</span>
             <img src={logo} alt="" className="w-[70px]" />
@@ -96,7 +96,7 @@ const SignUp = () => {
                 setName(e.target.value);
                 setErrors({ ...errors, name: "" });
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
             <label
               htmlFor="name"
@@ -123,7 +123,7 @@ const SignUp = () => {
                 setUsername(e.target.value);
                 setErrors({ ...errors, userName: "" });
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
             <label
               htmlFor="username"
@@ -149,7 +149,7 @@ const SignUp = () => {
                 setEmail(e.target.value);
                 setErrors({ ...errors, email: "" });
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
             <label
               htmlFor="email"
@@ -175,7 +175,7 @@ const SignUp = () => {
                 setPassword(e.target.value);
                 setErrors({ ...errors, password: "" });
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
 
             <div
@@ -204,7 +204,7 @@ const SignUp = () => {
           <button
             onClick={handleSignUp}
             disabled={loading}
-            className="w-[70%] px-[20px] py-[10px] bg-black text-white font-semibold h-[50px] cursor-pointer rounded-2xl"
+            className="vybe-primary w-[70%] px-[20px] py-[10px] font-semibold h-[50px] cursor-pointer rounded-2xl"
           >
             {loading ? <ClipLoader size={30} color="white" /> : "Sign Up"}
           </button>

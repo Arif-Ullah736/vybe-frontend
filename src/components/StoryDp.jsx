@@ -57,10 +57,10 @@ const StoryDp = ({ userName, profileImage, story }) => {
   return (
     <div className="w-[80px] flex flex-col">
       <div
-        className={` relative  flex items-center justify-center rounded-full w-[80px] h-[80px] ${getBackgroundClass()}`}
+        className={`relative flex items-center justify-center rounded-full w-[80px] h-[80px] p-[2px] shadow-lg shadow-violet-950/30 transition-transform hover:scale-105 ${getBackgroundClass()}`}
       >
         <div
-          className="w-[70px] h-[70px] rounded-full border-2 border-black cursor-pointer overflow-hidden rounded-full flex items-center justify-center"
+          className="w-[70px] h-[70px] rounded-full border-2 border-[#09090f] cursor-pointer overflow-hidden flex items-center justify-center"
           onClick={handleClick}
         >
           <img
@@ -70,7 +70,7 @@ const StoryDp = ({ userName, profileImage, story }) => {
           />
         </div>
         {!story && userName === "Your Story" && (
-          <LuCirclePlus className=" bg-white w-[22px] h-[22px] rounded-full   absolute bottom-[8px] right-[10px]" />
+          <LuCirclePlus           className="bg-white text-violet-600 w-[22px] h-[22px] rounded-full absolute bottom-[8px] right-[10px] shadow-lg shadow-black/40" />
         )}
       </div>
 

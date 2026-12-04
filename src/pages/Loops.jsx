@@ -8,7 +8,7 @@ const Loops = () => {
   const navigate = useNavigate();
   const { loopData } = useSelector((state) => state.loop);
   return (
-    <div className="w-screen h-screen bg-black overflow-hidden relative">
+    <div className="vybe-page w-screen h-screen bg-[#08080d] overflow-hidden relative">
       <div className="fixed top-[10px] left-[10px] w-full h-[80px] flex items-center gap-[20px] px-[20px] z-50">
         <FaArrowLeft
           className="w-[25px] h-[25px] cursor-pointer text-white"

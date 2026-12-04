@@ -3,7 +3,7 @@ import dp from "../assets/dp.jpg";
 const ReceiverMessage = ({ message, receiverImage }) => {
   return (
     <div className="flex flex-col items-start gap-1">
-      <div className="max-w-[75%] px-4 py-2.5 rounded-2xl rounded-bl-sm wrap-break-word bg-gray-800 text-white">
+      <div className="max-w-[82%] sm:max-w-[75%] px-3 sm:px-4 py-2.5 rounded-2xl rounded-bl-sm wrap-break-word bg-gray-800 text-white">
         {message.image && (
           <img
             src={message.image}

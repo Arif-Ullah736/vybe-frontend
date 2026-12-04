@@ -10,10 +10,27 @@ import SenderMessage from "../components/SenderMessage";
 import ReceiverMessage from "../components/ReceiverMessage";
 import { promotePreChatUser } from "../redux/messageSlice";
 
+const mergeMessages = (currentMessages, newMessages) => {
+  const messagesById = new Map(
+    currentMessages.map((message) => [String(message._id), message]),
+  );
+
+  newMessages.forEach((message) => {
+    messagesById.set(String(message._id), message);
+  });
+
+  return Array.from(messagesById.values()).sort(
+    (first, second) =>
+      new Date(first.createdAt).getTime() -
+      new Date(second.createdAt).getTime(),
+  );
+};
+
 const MessageArea = () => {
   const dispatch = useDispatch();
   const { selectedUser } = useSelector((state) => state.message);
   const { userData } = useSelector((state) => state.user);
+  const socket = useSelector((state) => state.socket.socket);
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
@@ -36,7 +53,9 @@ const MessageArea = () => {
         );
 
         if (!cancelled) {
-          setMessages(response.data.messages || []);
+          setMessages((currentMessages) =>
+            mergeMessages(currentMessages, response.data.messages || []),
+          );
         }
       } catch (error) {
         console.log("Get messages error:", error);
@@ -49,6 +68,27 @@ const MessageArea = () => {
       cancelled = true;
     };
   }, [selectedUser]);
+
+  useEffect(() => {
+    if (!socket || !selectedUser?._id || !userData?._id) return;
+
+    const handleNewMessage = (message) => {
+      const isForOpenConversation =
+        String(message.sender) === String(selectedUser._id) &&
+        String(message.receiver) === String(userData._id);
+
+      if (isForOpenConversation) {
+        setMessages((currentMessages) =>
+          mergeMessages(currentMessages, [message]),
+        );
+      }
+    };
+
+    socket.on("newMessage", handleNewMessage);
+    return () => {
+      socket.off("newMessage", handleNewMessage);
+    };
+  }, [socket, selectedUser?._id, userData?._id]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -114,8 +154,8 @@ const MessageArea = () => {
   };
 
   return (
-    <div className="w-full h-screen bg-black relative">
-      <div className="flex items-center gap-3.75 px-5 py-2.5 fixed top-0 z-50 bg-black w-full border-b border-gray-800">
+    <div className="vybe-page w-full h-screen bg-[#09090f] relative">
+      <div className="flex items-center gap-3.75 px-5 py-2.5 fixed top-0 z-50 bg-[#0d0d14]/95 backdrop-blur-xl w-full border-b border-white/10">
         <div className="h-20 flex items-center">
           <FaArrowLeft
             className="w-6 h-6 cursor-pointer text-white"
@@ -146,7 +186,7 @@ const MessageArea = () => {
         </div>
       </div>
 
-      <div className="h-screen pt-28 pb-24 px-4 overflow-y-auto flex flex-col gap-3">
+      <div className="h-screen pt-28 pb-24 px-2 sm:px-4 overflow-y-auto flex flex-col gap-3">
         {messages.length === 0 && (
           <div className="flex-1 flex items-center justify-center text-gray-500">
             No messages yet
@@ -176,9 +216,9 @@ const MessageArea = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="fixed bottom-0 left-0 w-full px-4 py-3 bg-black border-t border-gray-800">
+      <div className="fixed bottom-0 left-0 w-full px-4 py-3 bg-[#0d0d14]/95 backdrop-blur-xl border-t border-white/10">
         {imagePreview && (
-          <div className="max-w-225 mx-auto mb-2 relative w-fit">
+          <div className="max-w-[900px] mx-auto mb-2 relative w-fit">
             <img
               src={imagePreview}
               alt="Selected attachment"
@@ -194,7 +234,7 @@ const MessageArea = () => {
           </div>
         )}
 
-        <div className="max-w-225 mx-auto flex items-center gap-3">
+        <div className="max-w-[900px] mx-auto flex items-center gap-2 sm:gap-3">
           <input
             ref={imageInputRef}
             type="file"
@@ -205,7 +245,7 @@ const MessageArea = () => {
           <button
             type="button"
             onClick={() => imageInputRef.current?.click()}
-            className="w-12 h-12 flex items-center justify-center rounded-full bg-gray-800 text-white cursor-pointer"
+            className="w-12 h-12 flex items-center justify-center rounded-full bg-[#1a1a24] border border-white/10 text-white cursor-pointer hover:border-violet-400/60"
             aria-label="Attach image"
           >
             <FaImage className="w-5 h-5" />
@@ -216,13 +256,13 @@ const MessageArea = () => {
             onChange={(event) => setText(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Message..."
-            className="flex-1 h-12 px-5 rounded-full bg-gray-900 text-white outline-none border border-gray-700 focus:border-gray-500"
+            className="vybe-input flex-1 h-12 px-5 rounded-full text-white outline-none placeholder:text-gray-500"
           />
           <button
             type="button"
             onClick={sendMessage}
             disabled={(!text.trim() && !selectedImage) || loading}
-            className="w-12 h-12 flex items-center justify-center rounded-full bg-linear-to-r from-[#833AB4] via-[#FD1D1D] to-[#FCB045] text-white disabled:opacity-50 cursor-pointer"
+            className="vybe-primary w-12 h-12 flex items-center justify-center rounded-full disabled:opacity-50 cursor-pointer"
           >
             <IoSend className="w-5 h-5" />
           </button>

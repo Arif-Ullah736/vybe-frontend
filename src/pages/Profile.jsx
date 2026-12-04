@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import { useCallback, useState } from "react";
 import axios from "axios";
 import { serverUrl } from "../App";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setProfileData, setUserData } from "../redux/userSlice";
 import { useEffect } from "react";
@@ -20,7 +20,7 @@ const Profile = () => {
 
   const navigate = useNavigate();
 
-  const handleProfile = async () => {
+  const handleProfile = useCallback(async () => {
     console.log("profile clicke...");
     try {
       const response = await axios.get(
@@ -32,17 +32,19 @@ const Profile = () => {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [userName, dispatch]);
 
   useEffect(() => {
     handleProfile();
-  }, [userName]);
+  }, [handleProfile]);
 
   const handleLogOut = async () => {
     try {
-      const result = await axios.get(`${serverUrl}/api/v1/auth/signout`, {
-        withCredentials: true,
-      });
+      const result = await axios.post(
+        `${serverUrl}/api/v1/auth/signout`,
+        {},
+        { withCredentials: true },
+      );
       dispatch(setUserData(null));
       console.log(result.data);
     } catch (error) {
@@ -51,9 +53,9 @@ const Profile = () => {
   };
 
   return (
-    <div className="w-full min-h-screen  bg-black">
+    <div className="vybe-page w-full min-h-screen bg-[#09090f]">
       {/* top content */}
-      <div className="text-white flex items-center justify-between w-full h-[80px] px-[30px]">
+      <div className="text-white flex items-center justify-between w-full min-h-[80px] px-4 sm:px-8">
         <FaArrowLeft
           className=" text-white w-[25px] h-[25px]  cursor-pointer"
           onClick={() => navigate("/")}
@@ -61,14 +63,14 @@ const Profile = () => {
         <p className="text-semibold  text-[20px]">{userName}</p>
         <button
           onClick={handleLogOut}
-          className="font-semibold cursor-pointer text-[20px] text-blue-500"
+          className="font-semibold cursor-pointer text-base text-violet-300 hover:text-fuchsia-300 sm:text-lg"
         >
           Log Out
         </button>
       </div>
 
       {/* user profile */}
-      <div className="flex  items-start justify-center w-full h-[150px]  pt-[20px] px-[10px] gap-[20px] lg:gap-[50px]">
+      <div className="flex items-start justify-center w-full min-h-[150px] pt-5 px-3 gap-4 sm:gap-8 lg:gap-[50px]">
         {/* profile image */}
         <div className="w-[80px] h-[80px] md:w-[140px] md:h-[140px] rounded-full border-2 border-black cursor-pointer overflow-hidden">
           <img
@@ -79,18 +81,18 @@ const Profile = () => {
         </div>
         {/* profile details */}
         <div className="text-white">
-          <p className="text-[22px] font-semibold">{profileData?.name}</p>
-          <p className="text-[17px] text-[#ffffe8] ">
+          <p className="text-xl font-semibold sm:text-2xl">{profileData?.name}</p>
+          <p className="text-sm text-gray-300 sm:text-base">
             {profileData?.profession || "New User"}
           </p>
-          <p className="text-[17px] text-[#ffffe8] ">
+          <p className="max-w-[42rem] break-words text-sm text-gray-400 sm:text-base">
             {profileData?.bio || "No bio available"}
           </p>
         </div>
       </div>
 
       {/* post followers folllowing detial */}
-      <div className="flex items-center justify-center w-full h-[100px] md:gap-[60px]   text-white mt-8 gap-[40px]  px-[20%] pt-[30px]">
+      <div className="flex items-center justify-between w-full min-h-[100px] text-white mt-2 gap-3 px-4 sm:justify-center sm:mt-8 sm:gap-10 md:gap-[60px] sm:px-[10%] pt-4 sm:pt-[30px]">
         {/* Post */}
         <div className="">
           <p className="text-[22px] md:text-[30px] font-semibold">
@@ -104,19 +106,28 @@ const Profile = () => {
           <div className="">
             {/* followers image  */}
             <div className="relative flex items-center ">
-              {profileData?.followers?.slice(0, 3).map((user, index) => (
+              {profileData?.followers
+                ?.filter((user) => user?.userName)
+                .slice(0, 3)
+                .map((user, index) => (
                 <div
                   key={index}
                   className="w-[40px] h-[40px] rounded-full border-2 border-black cursor-pointer overflow-hidden"
                   style={{ marginLeft: index > 0 ? "-15px" : "0" }}
                 >
-                  <img
-                    src={user?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
+                  <Link
+                    to={`/profile/${encodeURIComponent(user.userName)}`}
+                    aria-label={`Open ${user.userName}'s profile`}
+                    className="block h-full w-full"
+                  >
+                    <img
+                      src={user?.profileImage || dp}
+                      alt=""
+                      className="w-full object-cover"
+                    />
+                  </Link>
                 </div>
-              ))}
+                ))}
               {/* followers length */}
               <div className="text-[22px] text-white md:text-[30px] font-semibold ml-2 ">
                 {profileData?.followers.length}
@@ -134,19 +145,28 @@ const Profile = () => {
           <div className="">
             {/* following image  */}
             <div className="relative flex items-center ">
-              {profileData?.following?.slice(0, 3).map((user, index) => (
+              {profileData?.following
+                ?.filter((user) => user?.userName)
+                .slice(0, 3)
+                .map((user, index) => (
                 <div
                   key={index}
                   className="w-[40px] h-[40px] rounded-full border-2 border-black cursor-pointer overflow-hidden"
                   style={{ marginLeft: index > 0 ? "-15px" : "0" }}
                 >
-                  <img
-                    src={user?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
+                  <Link
+                    to={`/profile/${encodeURIComponent(user.userName)}`}
+                    aria-label={`Open ${user.userName}'s profile`}
+                    className="block h-full w-full"
+                  >
+                    <img
+                      src={user?.profileImage || dp}
+                      alt=""
+                      className="w-full object-cover"
+                    />
+                  </Link>
                 </div>
-              ))}
+                ))}
               {/* following length */}
               <div className="text-[22px] text-white md:text-[30px] font-semibold ml-2 ">
                 {profileData?.following.length}
@@ -165,7 +185,7 @@ const Profile = () => {
         {profileData?._id === userData?._id && (
           <button
             onClick={() => navigate("/editprofile")}
-            className="bg-white  text-black font-bold py-2 px-[10px] py-[5px] h-[40px] min-w-[150px] rounded-2xl cursor-pointer"
+            className="vybe-primary font-bold px-4 h-10 min-w-[150px] rounded-xl cursor-pointer"
           >
             Edit Profile
           </button>
@@ -175,14 +195,14 @@ const Profile = () => {
           <>
             <FollowButton
               tailwind={
-                "bg-white  text-black font-bold py-2 px-[10px] py-[5px] h-[40px] min-w-[150px] rounded-2xl cursor-pointer"
+                "vybe-primary font-bold px-4 h-10 min-w-[150px] rounded-xl cursor-pointer"
               }
               targetUserId={profileData?._id}
               onFollowChange={handleProfile}
             />
 
             <button
-              className="bg-white  text-black font-bold py-2 px-[10px] py-[5px] h-[40px] min-w-[150px] rounded-2xl cursor-pointer"
+              className="bg-[#1a1a24] border border-white/10 text-white font-bold px-4 h-10 min-w-[150px] rounded-xl cursor-pointer hover:border-violet-400/60"
               onClick={() => {
                 dispatch(setSelectedUser(profileData));
                 navigate("/messageArea");
@@ -196,19 +216,19 @@ const Profile = () => {
 
       {/* footer part */}
       <div className=" w-full min-h-[100vh] flex justify-center ">
-        <div className="w-full max-w-[900px] flex flex-col items-center rounded-t-[30px]  bg-white relative gap-[20px] pt-[30px] pb-[100px]">
+        <div className="w-full max-w-[900px] flex flex-col items-center rounded-t-[30px] bg-[#101018] border border-white/10 relative gap-5 pt-[30px] pb-[100px] px-0 sm:px-4">
           {profileData?._id === userData?._id && (
-            <div className="w-[60%] max-w-[400px] h-[80px] bg-white  rounded-full flex justify-center items-center gap-[10px]">
+            <div className="w-[80%] sm:w-[60%] max-w-[400px] h-[64px] bg-[#191923] border border-white/10 rounded-full flex justify-center items-center gap-2 p-1.5">
               {/* post  */}
               <div
-                className={`  ${postType === "post" ? "bg-black text-white" : ""} w-[28%] h-[80%]  flex justify-center items-center text-[19px] font-semibold hover:bg-black rounded-full hover:text-white cursor-pointer hover:shadow-2xl hover:shadow-black`}
+                className={` ${postType === "post" ? "vybe-primary" : "text-gray-400 hover:text-white"} flex-1 h-full flex justify-center items-center text-sm sm:text-base font-semibold rounded-full cursor-pointer`}
                 onClick={() => setPostType("post")}
               >
                 Post
               </div>
-              .{/* saved  */}
+              {/* saved  */}
               <div
-                className={`  ${postType === "saved" ? "bg-black text-white" : ""} w-[28%] h-[80%]  flex justify-center items-center text-[19px] font-semibold hover:bg-black rounded-full hover:text-white cursor-pointer hover:shadow-2xl hover:shadow-black`}
+                className={` ${postType === "saved" ? "vybe-primary" : "text-gray-400 hover:text-white"} flex-1 h-full flex justify-center items-center text-sm sm:text-base font-semibold rounded-full cursor-pointer`}
                 onClick={() => setPostType("saved")}
               >
                 Saved

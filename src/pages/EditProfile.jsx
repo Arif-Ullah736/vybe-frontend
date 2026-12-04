@@ -1,17 +1,18 @@
-import React from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import dp from "../assets/dp.jpg";
-import { useRef, useState } from "react";
 import axios from "axios";
 import { serverUrl } from "../App";
 import { setProfileData, setUserData } from "../redux/userSlice";
 import { ClipLoader } from "react-spinners";
+import { IoCheckmark, IoChevronDown } from "react-icons/io5";
 const EditProfile = () => {
   const { userData } = useSelector((state) => state.user);
   const navigate = useNavigate();
   const imageInput = useRef();
+  const genderDropdownRef = useRef(null);
   const [frontEndImage, setFrontEndImage] = useState(
     userData?.profileImage || dp,
   );
@@ -21,8 +22,26 @@ const EditProfile = () => {
   const [bio, setBio] = useState(userData?.bio || "");
   const [profession, setProfession] = useState(userData?.profession || "");
   const [gender, setGender] = useState(userData?.gender || "");
+  const [genderOpen, setGenderOpen] = useState(false);
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!genderOpen) return undefined;
+
+    const closeOnOutsideClick = (event) => {
+      if (!genderDropdownRef.current?.contains(event.target)) {
+        setGenderOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("touchstart", closeOnOutsideClick);
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      document.removeEventListener("touchstart", closeOnOutsideClick);
+    };
+  }, [genderOpen]);
 
   const handleImage = (e) => {
     const file = e.target.files[0];
@@ -66,7 +85,7 @@ const EditProfile = () => {
   };
 
   return (
-    <div className="w-full min-h-[100vh] pb-5 bg-black flex items-center flex-col gap-[20px]">
+    <div className="vybe-page w-full min-h-[100vh] pb-5 bg-[#09090f] flex items-center flex-col gap-[20px]">
       <div className="  w-full h-[80px] flex items-center gap-[20px] px-[20px]">
         <FaArrowLeft
           className="w-[25px] h-[25px] cursor-pointer  text-white"
@@ -94,7 +113,7 @@ const EditProfile = () => {
 
       {/* change profile image */}
       <div
-        className="text-blue-500 text-center text-[18px] font-semibold cursor-pointer"
+        className="text-violet-300 text-center text-[18px] font-semibold cursor-pointer hover:text-fuchsia-300"
         onClick={() => imageInput.current.click()}
       >
         Change Your Profile Picture
@@ -106,7 +125,7 @@ const EditProfile = () => {
       <input
         type="text"
         placeholder="Enter Your Name"
-        className="w-[90%] max-w-[600px] h-[60px] rounded-2xl bg-[#0a101010] border-2 border-gray-700 rounded-2xl text-white  font-semibold outline-none px-[20px]"
+        className="vybe-input w-[90%] max-w-[600px] h-[60px] rounded-2xl text-white font-semibold outline-none px-[20px] placeholder:text-gray-500"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -115,7 +134,7 @@ const EditProfile = () => {
       <input
         type="text"
         placeholder="Enter User Name"
-        className="w-[90%] max-w-[600px] h-[60px] rounded-2xl bg-[#0a101010] border-2 border-gray-700 rounded-2xl text-white  font-semibold outline-none px-[20px]"
+        className="vybe-input w-[90%] max-w-[600px] h-[60px] rounded-2xl text-white font-semibold outline-none px-[20px] placeholder:text-gray-500"
         value={userName}
         onChange={(e) => setUserName(e.target.value)}
       />
@@ -124,7 +143,7 @@ const EditProfile = () => {
       <input
         type="text"
         placeholder="Bio"
-        className="w-[90%] max-w-[600px] h-[60px] rounded-2xl bg-[#0a101010] border-2 border-gray-700 rounded-2xl text-white  font-semibold outline-none px-[20px]"
+        className="vybe-input w-[90%] max-w-[600px] h-[60px] rounded-2xl text-white font-semibold outline-none px-[20px] placeholder:text-gray-500"
         value={bio}
         onChange={(e) => setBio(e.target.value)}
       />
@@ -133,22 +152,82 @@ const EditProfile = () => {
       <input
         type="text"
         placeholder="Profession"
-        className="w-[90%] max-w-[600px] h-[60px] rounded-2xl bg-[#0a101010] border-2 border-gray-700 rounded-2xl text-white  font-semibold outline-none px-[20px]"
+        className="vybe-input w-[90%] max-w-[600px] h-[60px] rounded-2xl text-white font-semibold outline-none px-[20px] placeholder:text-gray-500"
         value={profession}
         onChange={(e) => setProfession(e.target.value)}
       />
 
-      {/* gender*/}
-      <input
-        type="text"
-        placeholder="Gender"
-        className="w-[90%] max-w-[600px] h-[60px] rounded-2xl bg-[#0a101010] border-2 border-gray-700 rounded-2xl text-white  font-semibold outline-none px-[20px]"
-        value={gender}
-        onChange={(e) => setGender(e.target.value)}
-      />
+      <div className="w-[90%] max-w-[600px]">
+        <p
+          id="gender-label"
+          className="mb-2 block px-1 text-sm font-medium text-gray-300"
+        >
+          Gender
+        </p>
+        <div className="relative" ref={genderDropdownRef}>
+          <button
+            type="button"
+            aria-labelledby="gender-label"
+            aria-haspopup="listbox"
+            aria-expanded={genderOpen}
+            aria-controls="gender-options"
+            onClick={() => setGenderOpen((open) => !open)}
+            className={`vybe-input flex h-14 w-full items-center justify-between rounded-xl px-4 text-left text-base font-medium outline-none transition-colors hover:border-white/20 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20 sm:h-[60px] sm:rounded-2xl sm:px-5 ${
+              gender ? "text-white" : "text-gray-400"
+            }`}
+          >
+            <span>{gender || "Select gender"}</span>
+            <IoChevronDown
+              aria-hidden="true"
+              className={`h-5 w-5 shrink-0 text-gray-400 transition-transform ${
+                genderOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+          {genderOpen && (
+            <div
+              id="gender-options"
+              role="listbox"
+              aria-labelledby="gender-label"
+              className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-52 overflow-y-auto rounded-xl border border-white/10 bg-[#15151f] p-1.5 shadow-xl shadow-black/40 sm:max-h-60 sm:rounded-2xl sm:p-2"
+            >
+              {[
+                { label: "Select gender", value: "" },
+                { label: "Male", value: "Male" },
+                { label: "Female", value: "Female" },
+                { label: "Other", value: "Other" },
+              ].map((option) => (
+                <button
+                  key={option.value || "empty"}
+                  type="button"
+                  role="option"
+                  aria-selected={gender === option.value}
+                  onClick={() => {
+                    setGender(option.value);
+                    setGenderOpen(false);
+                  }}
+                  className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-400 sm:px-4 sm:text-base ${
+                    gender === option.value
+                      ? "text-violet-300"
+                      : "text-white/85"
+                  }`}
+                >
+                  {option.label}
+                  {gender === option.value && (
+                    <IoCheckmark
+                      aria-hidden="true"
+                      className="ml-3 h-5 w-5 shrink-0"
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
 
       <button
-        className="w-[60%] max-w-[400px] h-[50px] px-[10px]  py-[5px] rounded-2xl bg-white cursor-pointer"
+        className="vybe-primary w-[60%] max-w-[400px] h-[50px] px-[10px] py-[5px] rounded-2xl cursor-pointer font-semibold"
         onClick={handleEditProfile}
       >
         {loading ? <ClipLoader size={30} color="black" /> : "Save Changes"}

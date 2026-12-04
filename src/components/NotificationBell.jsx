@@ -72,7 +72,7 @@ const NotificationBell = ({ desktopPanel = false }) => {
             : "Notifications"
         }
         title="Notifications"
-        className="relative flex h-10 w-10 items-center justify-center text-white"
+        className="relative flex h-10 w-10 items-center justify-center text-white/75 hover:text-fuchsia-300"
       >
         <FaRegHeart className="h-[25px] w-[25px]" />
         {badge}
@@ -95,7 +95,7 @@ const NotificationBell = ({ desktopPanel = false }) => {
         }
         aria-expanded={isOpen}
         title="Notifications"
-        className="relative flex h-10 w-10 items-center justify-center text-white"
+        className="relative flex h-10 w-10 items-center justify-center text-white/75 hover:text-fuchsia-300"
       >
         <FaRegHeart className="h-[25px] w-[25px]" />
         {badge}
@@ -104,7 +104,7 @@ const NotificationBell = ({ desktopPanel = false }) => {
       {isOpen && (
         <section
           aria-label="Notifications"
-          className="fixed bottom-0 left-0 top-[100px] z-[120] flex h-[calc(100vh-100px)] w-[25vw] min-w-[256px] flex-col overflow-hidden border-r border-gray-800 bg-black shadow-2xl"
+          className="fixed bottom-0 left-0 top-[100px] z-[120] flex h-[calc(100vh-100px)] w-[25vw] min-w-[256px] flex-col overflow-hidden border-r border-white/10 bg-[#101018]/95 shadow-2xl backdrop-blur-xl"
         >
           {markError && (
             <p role="alert" className="px-4 pt-3 text-sm text-red-400">
@@ -144,7 +144,7 @@ const NotificationBell = ({ desktopPanel = false }) => {
                         );
                       }
                     }}
-                    className="flex w-full items-center gap-3 border-b border-gray-800 px-4 py-3 text-left hover:bg-gray-900"
+                    className="flex w-full items-center gap-3 border-b border-white/10 px-4 py-3 text-left hover:bg-white/5"
                   >
                     <img
                       src={notification.sender?.profileImage || dp}

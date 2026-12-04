@@ -18,7 +18,7 @@ const Messages = ({ compactPanel = false }) => {
   };
 
   return (
-    <div className="flex h-screen w-full flex-col gap-5 bg-black p-5">
+    <div className="vybe-page flex h-screen w-full flex-col gap-5 bg-[#09090f] p-5">
       <div className="flex h-20 w-full items-center gap-5 px-5">
         <FaArrowLeft
           className="h-6 w-6 cursor-pointer text-white lg:hidden"
@@ -52,7 +52,7 @@ const Messages = ({ compactPanel = false }) => {
                   type="button"
                   onClick={() => openConversation(user)}
                   aria-label={`Message ${user.userName || user.name}${isOnline ? ", online" : ""}`}
-                  className="flex w-full items-center gap-3 border-b border-gray-800 py-3 text-left text-white"
+                  className="flex w-full items-center gap-3 border-b border-white/10 py-3 text-left text-white transition-colors hover:bg-white/5"
                 >
                   <span className="relative block h-12 w-12 shrink-0">
                     <img

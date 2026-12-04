@@ -97,10 +97,10 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="w-full h-screen bg-gradient-to-b from-black to-gray-900 flex justify-center items-center">
+    <div className="vybe-page w-full min-h-screen bg-gradient-to-b from-black to-gray-900 flex justify-center items-center px-4 py-4">
       {/* STEP 1 */}
       {step == 1 && (
-        <div className="w-[90%] max-w-[500px] h-[500px] bg-white rounded-2xl flex justify-center items-center flex-col border-[#1a1f23]">
+        <div className="w-full max-w-[500px] min-h-[500px] bg-white text-gray-900 rounded-3xl flex justify-center items-center flex-col border border-white/10 py-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
           <h2 className="text-[30px] font-semibold">Forgot Password</h2>
 
           <div className="relative w-[90%] mt-[30px] ">
@@ -112,7 +112,7 @@ const ForgotPassword = () => {
                 setEmail(e.target.value);
                 setErr({});
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
 
             {/* label preserved */}
@@ -130,7 +130,7 @@ const ForgotPassword = () => {
           <button
             onClick={handleStep1}
             disabled={loading}
-            className="mt-[30px] w-[70%] px-[20px] py-[10px] bg-black text-white font-semibold h-[50px] cursor-pointer rounded-2xl"
+            className="vybe-primary mt-[30px] w-[70%] px-[20px] py-[10px] font-semibold h-[50px] cursor-pointer rounded-2xl"
           >
             {loading ? <ClipLoader size={30} color="white" /> : "Send OTP"}
           </button>
@@ -139,7 +139,7 @@ const ForgotPassword = () => {
 
       {/* STEP 2 */}
       {step == 2 && (
-        <div className="w-[90%] max-w-[500px] h-[500px] bg-white rounded-2xl flex justify-center items-center flex-col border-[#1a1f23]">
+        <div className="w-full max-w-[500px] min-h-[500px] bg-white text-gray-900 rounded-3xl flex justify-center items-center flex-col border border-white/10 py-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
           <h2 className="text-[30px] font-semibold">Enter OTP</h2>
 
           <div className="relative w-[90%] mt-[30px] ">
@@ -151,7 +151,7 @@ const ForgotPassword = () => {
                 setOtp(e.target.value);
                 setErr({});
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
 
             <label className="absolute left-[18px] bg-white px-[5px] text-gray-700 duration-200 peer-placeholder-shown:top-[16px] peer-placeholder-shown:text-[15px] peer-focus:-top-[10px] peer-focus:text-[13px] top-[-10px] text-[13px]">
@@ -166,7 +166,7 @@ const ForgotPassword = () => {
           <button
             onClick={handleStep2}
             disabled={loading}
-            className="mt-[30px] w-[70%] px-[20px] py-[10px] bg-black text-white font-semibold h-[50px] cursor-pointer rounded-2xl"
+            className="vybe-primary mt-[30px] w-[70%] px-[20px] py-[10px] font-semibold h-[50px] cursor-pointer rounded-2xl"
           >
             {loading ? <ClipLoader size={30} color="white" /> : "Submit OTP"}
           </button>
@@ -175,7 +175,7 @@ const ForgotPassword = () => {
 
       {/* STEP 3 */}
       {step == 3 && (
-        <div className="w-[90%] max-w-[500px] h-[500px] bg-white rounded-2xl flex justify-center items-center flex-col border-[#1a1f23]">
+        <div className="w-full max-w-[500px] min-h-[500px] bg-white text-gray-900 rounded-3xl flex justify-center items-center flex-col border border-white/10 py-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
           <h2 className="text-[30px] font-semibold">Reset Password</h2>
 
           <div className="relative w-[90%] mt-[30px]">
@@ -187,7 +187,7 @@ const ForgotPassword = () => {
                 setNewPassword(e.target.value);
                 setErr({});
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
 
             <label className="absolute left-[18px] bg-white px-[5px] text-gray-700 duration-200 peer-placeholder-shown:top-[16px] peer-placeholder-shown:text-[15px] peer-focus:-top-[10px] peer-focus:text-[13px] top-[-10px] text-[13px]">
@@ -204,7 +204,7 @@ const ForgotPassword = () => {
                 setConfirmPassword(e.target.value);
                 setErr({});
               }}
-              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black"
+              className="peer w-full h-[55px] rounded-2xl px-[20px] pr-[55px] outline-none border-2 border-black focus:border-violet-600 focus:ring-4 focus:ring-violet-500/10"
             />
 
             <label className="absolute left-[18px] bg-white px-[5px] text-gray-700 duration-200 peer-placeholder-shown:top-[16px] peer-placeholder-shown:text-[15px] peer-focus:-top-[10px] peer-focus:text-[13px] top-[-10px] text-[13px]">
@@ -221,7 +221,7 @@ const ForgotPassword = () => {
           <button
             onClick={handleStep3}
             disabled={loading}
-            className="mt-[30px] w-[70%] px-[20px] py-[10px] bg-black text-white font-semibold h-[50px] cursor-pointer rounded-2xl"
+            className="vybe-primary mt-[30px] w-[70%] px-[20px] py-[10px] font-semibold h-[50px] cursor-pointer rounded-2xl"
           >
             {loading ? (
               <ClipLoader size={30} color="white" />

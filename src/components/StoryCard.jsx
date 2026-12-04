@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import dp from "../assets/dp.jpg";
 import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
@@ -27,11 +27,11 @@ const StoryCard = ({ story }) => {
 
   const progressPercentage = ((15 - timeLeft) / 15) * 100;
   return (
-    <div className="w-full max-w-[500px] h-screen border-x-2 border-gray-800 pt-[10px] relative flex flex-col  justify-center  items-center ">
+    <div className="w-full max-w-[500px] h-screen border-x border-white/10 bg-[#0b0b12] pt-[10px] relative flex flex-col justify-center items-center shadow-2xl">
       {/* Progress Bar */}
-      <div className="absolute top-[10px] left-0 right-0 w-full h-1 bg-gray-700 z-50">
+      <div className="absolute top-[10px] left-0 right-0 w-full h-1 bg-white/15 z-50">
         <div
-          className="h-full bg-gradient-to-r from-blue-500 to-blue-400 transition-all duration-200 ease-linear "
+          className="h-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 transition-all duration-200 ease-linear"
           style={{ width: `${progressPercentage}%` }}
         />
       </div>
@@ -53,23 +53,23 @@ const StoryCard = ({ story }) => {
         </div>
       </div>
 
-      <div className="w-[80%]   flex    items-center justify-center  ">
+      <div className="flex h-[72vh] max-h-[620px] w-[80%] max-w-[360px] items-center justify-center overflow-hidden rounded-2xl lg:h-[65vh] lg:max-h-[560px] lg:max-w-[320px]">
         {story?.mediaType === "image" && (
           <div
-            className="w-[80%]] flex  items-center justify-center cursor-pointer"
+            className="flex h-full w-full cursor-pointer items-center justify-center"
             onClick={() => setShowViewrs(false)}
           >
             <img
               src={story?.media}
               alt=""
-              className="  w-[80%] rounded-2xl max-w-full object-cover"
+              className="h-full w-full rounded-2xl object-contain"
             />
           </div>
         )}
 
         {story?.mediaType === "video" && (
           <div
-            className="w-[80%]  flex flex-col items-center justify-center cursor-pointer"
+            className="flex h-full w-full cursor-pointer flex-col items-center justify-center"
             onClick={() => setShowViewrs(false)}
           >
             <VideoPlayer media={story?.media} />

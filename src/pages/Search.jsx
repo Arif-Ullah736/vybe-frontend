@@ -73,7 +73,7 @@ const Search = () => {
   };
 
   return (
-    <main className="min-h-screen bg-black px-4 pb-28 text-white sm:px-6">
+    <main className="vybe-page min-h-screen bg-[#09090f] px-4 pb-28 text-white sm:px-6">
       <div className="mx-auto w-full max-w-2xl">
         <header className="flex h-20 items-center gap-4">
           <button
@@ -89,7 +89,7 @@ const Search = () => {
 
         <label
           htmlFor="user-search"
-          className="flex h-12 items-center gap-3 rounded-xl border border-gray-700 bg-gray-900 px-4 focus-within:border-gray-400"
+          className="flex h-12 items-center gap-3 rounded-xl border border-white/10 bg-[#12121a] px-4 focus-within:border-violet-400/70 focus-within:ring-4 focus-within:ring-violet-500/10"
         >
           <IoSearch
             aria-hidden="true"
@@ -135,7 +135,7 @@ const Search = () => {
                   type="button"
                   onClick={() => openProfile(user.userName)}
                   aria-label={`View ${user.userName || user.name}'s profile`}
-                  className="flex w-full items-center gap-3 py-4 text-left hover:bg-gray-900"
+                  className="flex w-full items-center gap-3 border-b border-white/5 py-4 text-left transition-colors hover:bg-white/5"
                 >
                   <img
                     src={user.profileImage || dp}
