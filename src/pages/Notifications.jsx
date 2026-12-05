@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
 import { IoTrashOutline } from "react-icons/io5";
 import dp from "../assets/dp.jpg";
 import { serverUrl } from "../App";
+import BackButton from "../components/BackButton";
 import {
   markAllNotificationsRead,
   markNotificationRead,
@@ -102,14 +102,7 @@ const Notifications = () => {
       <div className="mx-auto w-full max-w-2xl">
         <header className="flex min-h-20 items-center justify-between gap-4 border-b border-gray-800">
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => navigate(-1)}
-              aria-label="Go back"
-              className="text-white"
-            >
-              <FaArrowLeft className="h-5 w-5" />
-            </button>
+            <BackButton onClick={() => navigate(-1)} />
             <h1 className="text-2xl font-semibold">Notifications</h1>
           </div>
         </header>

@@ -5,9 +5,10 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setProfileData, setUserData } from "../redux/userSlice";
 import { useEffect } from "react";
-import { FaArrowLeft } from "react-icons/fa";
+import { FiLogOut } from "react-icons/fi";
 import dp from "../assets/dp.jpg";
 import Navbar from "../components/Navbar";
+import BackButton from "../components/BackButton";
 import FollowButton from "../components/FollowButton";
 import Post from "../components/Post";
 import { setSelectedUser } from "../redux/messageSlice";
@@ -55,33 +56,38 @@ const Profile = () => {
   return (
     <div className="vybe-page w-full min-h-screen bg-[#09090f]">
       {/* top content */}
-      <div className="text-white flex items-center justify-between w-full min-h-[80px] px-4 sm:px-8">
-        <FaArrowLeft
-          className=" text-white w-[25px] h-[25px]  cursor-pointer"
+      <header className="flex min-h-[68px] w-full items-center gap-3 border-b border-white/10 bg-[#0b0b11]/75 px-4 text-white backdrop-blur-xl sm:min-h-[76px] sm:px-8">
+        <BackButton
           onClick={() => navigate("/")}
         />
-        <p className="text-semibold  text-[20px]">{userName}</p>
+        <h1 className="min-w-0 flex-1 truncate text-center text-base font-semibold sm:text-lg">
+          {userName}
+        </h1>
         <button
+          type="button"
           onClick={handleLogOut}
-          className="font-semibold cursor-pointer text-base text-violet-300 hover:text-fuchsia-300 sm:text-lg"
+          className="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-rose-400/20 bg-rose-500/10 px-3 text-sm font-semibold text-rose-300 transition-colors hover:border-rose-400/40 hover:bg-rose-500/20 hover:text-rose-200 sm:px-4 sm:text-base"
         >
-          Log Out
+          <FiLogOut className="h-4 w-4" aria-hidden="true" />
+          <span>Log out</span>
         </button>
-      </div>
+      </header>
 
       {/* user profile */}
       <div className="flex items-start justify-center w-full min-h-[150px] pt-5 px-3 gap-4 sm:gap-8 lg:gap-[50px]">
         {/* profile image */}
-        <div className="w-[80px] h-[80px] md:w-[140px] md:h-[140px] rounded-full border-2 border-black cursor-pointer overflow-hidden">
+        <div className="w-[80px] h-[80px] shrink-0 aspect-square overflow-hidden rounded-full border-2 border-black md:w-[140px] md:h-[140px]">
           <img
             src={profileData?.profileImage || dp}
             alt=""
-            className="w-full object-cover"
+            className="block h-full w-full object-cover"
           />
         </div>
         {/* profile details */}
-        <div className="text-white">
-          <p className="text-xl font-semibold sm:text-2xl">{profileData?.name}</p>
+        <div className="min-w-0 flex-1 text-white">
+          <p className="break-words text-xl font-semibold sm:text-2xl">
+            {profileData?.name}
+          </p>
           <p className="text-sm text-gray-300 sm:text-base">
             {profileData?.profession || "New User"}
           </p>
@@ -112,7 +118,7 @@ const Profile = () => {
                 .map((user, index) => (
                 <div
                   key={index}
-                  className="w-[40px] h-[40px] rounded-full border-2 border-black cursor-pointer overflow-hidden"
+                  className="w-[40px] h-[40px] shrink-0 overflow-hidden rounded-full border-2 border-black"
                   style={{ marginLeft: index > 0 ? "-15px" : "0" }}
                 >
                   <Link
@@ -123,7 +129,7 @@ const Profile = () => {
                     <img
                       src={user?.profileImage || dp}
                       alt=""
-                      className="w-full object-cover"
+                      className="block h-full w-full object-cover"
                     />
                   </Link>
                 </div>
@@ -151,7 +157,7 @@ const Profile = () => {
                 .map((user, index) => (
                 <div
                   key={index}
-                  className="w-[40px] h-[40px] rounded-full border-2 border-black cursor-pointer overflow-hidden"
+                  className="w-[40px] h-[40px] shrink-0 overflow-hidden rounded-full border-2 border-black"
                   style={{ marginLeft: index > 0 ? "-15px" : "0" }}
                 >
                   <Link
@@ -162,7 +168,7 @@ const Profile = () => {
                     <img
                       src={user?.profileImage || dp}
                       alt=""
-                      className="w-full object-cover"
+                      className="block h-full w-full object-cover"
                     />
                   </Link>
                 </div>
@@ -181,7 +187,7 @@ const Profile = () => {
       </div>
 
       {/* Edit Profile Button */}
-      <div className="mt-[10px] w-full h-[80px] flex items-center justify-center gap-[20px]">
+      <div className="mt-[10px] flex h-[80px] w-full items-center justify-center gap-2 px-3 sm:gap-[20px] sm:px-0">
         {profileData?._id === userData?._id && (
           <button
             onClick={() => navigate("/editprofile")}
@@ -195,14 +201,14 @@ const Profile = () => {
           <>
             <FollowButton
               tailwind={
-                "vybe-primary font-bold px-4 h-10 min-w-[150px] rounded-xl cursor-pointer"
+                "vybe-primary h-10 min-w-0 flex-1 cursor-pointer rounded-xl px-4 font-bold sm:min-w-[150px] sm:flex-none"
               }
               targetUserId={profileData?._id}
               onFollowChange={handleProfile}
             />
 
             <button
-              className="bg-[#1a1a24] border border-white/10 text-white font-bold px-4 h-10 min-w-[150px] rounded-xl cursor-pointer hover:border-violet-400/60"
+              className="h-10 min-w-0 flex-1 cursor-pointer rounded-xl border border-white/10 bg-[#1a1a24] px-4 font-bold text-white hover:border-violet-400/60 sm:min-w-[150px] sm:flex-none"
               onClick={() => {
                 dispatch(setSelectedUser(profileData));
                 navigate("/messageArea");

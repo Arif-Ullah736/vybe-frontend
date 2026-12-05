@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
 import { IoClose, IoSearch } from "react-icons/io5";
 import dp from "../assets/dp.jpg";
 import { serverUrl } from "../App";
 import { setSearchResults } from "../redux/userSlice";
+import BackButton from "../components/BackButton";
 
 const Search = () => {
   const [query, setQuery] = useState("");
@@ -76,14 +76,7 @@ const Search = () => {
     <main className="vybe-page min-h-screen bg-[#09090f] px-4 pb-28 text-white sm:px-6">
       <div className="mx-auto w-full max-w-2xl">
         <header className="flex h-20 items-center gap-4">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            aria-label="Go back"
-            className="text-white"
-          >
-            <FaArrowLeft className="h-5 w-5" />
-          </button>
+          <BackButton onClick={() => navigate(-1)} />
           <h1 className="text-2xl font-semibold">Search</h1>
         </header>
 

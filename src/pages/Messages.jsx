@@ -1,11 +1,11 @@
-import { FaArrowLeft } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import BackButton from "../components/BackButton";
 import OnlineUsers from "../components/OnlineUsers";
 import dp from "../assets/dp.jpg";
 import { setSelectedUser } from "../redux/messageSlice";
 
-const Messages = ({ compactPanel = false }) => {
+const Messages = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { preChatUsers } = useSelector((state) => state.message);
@@ -20,25 +20,11 @@ const Messages = ({ compactPanel = false }) => {
   return (
     <div className="vybe-page flex h-screen w-full flex-col gap-5 bg-[#09090f] p-5">
       <div className="flex h-20 w-full items-center gap-5 px-5">
-        <FaArrowLeft
-          className="h-6 w-6 cursor-pointer text-white lg:hidden"
-          onClick={() => navigate(`/`)}
-        />
+        <BackButton onClick={() => navigate("/")} className="lg:hidden" />
         <h1 className="text-[22px] font-semibold text-white">Messages</h1>
       </div>
-      <OnlineUsers showHeading={!compactPanel} />
-      <section
-        className="flex min-h-0 flex-1 flex-col px-5"
-        aria-labelledby={compactPanel ? undefined : "recent-chats-heading"}
-      >
-        {!compactPanel && (
-          <h2
-            id="recent-chats-heading"
-            className="mb-4 text-lg font-semibold text-white"
-          >
-            Recent chats
-          </h2>
-        )}
+      <OnlineUsers />
+      <section className="flex min-h-0 flex-1 flex-col px-5">
         {preChatUsers.length === 0 ? (
           <p className="text-sm text-gray-400">No previous chats yet.</p>
         ) : (

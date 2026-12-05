@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import dp from "../assets/dp.jpg";
-import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import VideoPlayer from "./VideoPlayer";
 import { useSelector } from "react-redux";
 import { FaEye } from "react-icons/fa";
+import BackButton from "./BackButton";
 
 const StoryCard = ({ story }) => {
   const navigate = useNavigate();
@@ -37,10 +37,7 @@ const StoryCard = ({ story }) => {
       </div>
 
       <div className="flex items-center    gap-[10px] left-2 absolute top-[20px] px-[10px ]">
-        <FaArrowLeft
-          className="w-[25px] h-[25px] cursor-pointer  text-white"
-          onClick={() => navigate(`/`)}
-        />
+        <BackButton onClick={() => navigate("/")} />
         <div className="w-[40px] h-[40px] rounded-full border-2 border-black cursor-pointer overflow-hidden">
           <img
             src={story?.author?.profileImage || dp}
