@@ -40,7 +40,7 @@ const LeftHome = () => {
       {/* user profile  */}
       <div className="flex justify-between items-center gap-[10px] px-[10px] border-b border-white/10 py-[10px]">
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className="w-[70px] h-[70px] shrink-0 rounded-full border-2 border-black cursor-pointer overflow-hidden">
+          <div className="w-[70px] h-[70px] shrink-0 rounded-full border-2 border-fuchsia-400/60 cursor-pointer overflow-hidden">
             <Link
               to={`/profile/${encodeURIComponent(userData?.userName || "")}`}
               aria-label="Open your profile"

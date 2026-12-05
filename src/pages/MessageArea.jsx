@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
-import { FaArrowLeft, FaImage } from "react-icons/fa";
+import { FaImage } from "react-icons/fa";
 import { IoSend } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import dp from "../assets/dp.jpg";
 import { serverUrl } from "../App";
 import SenderMessage from "../components/SenderMessage";
 import ReceiverMessage from "../components/ReceiverMessage";
+import BackButton from "../components/BackButton";
 import { promotePreChatUser } from "../redux/messageSlice";
 
 const mergeMessages = (currentMessages, newMessages) => {
@@ -157,10 +158,7 @@ const MessageArea = () => {
     <div className="vybe-page w-full h-screen bg-[#09090f] relative">
       <div className="flex items-center gap-3.75 px-5 py-2.5 fixed top-0 z-50 bg-[#0d0d14]/95 backdrop-blur-xl w-full border-b border-white/10">
         <div className="h-20 flex items-center">
-          <FaArrowLeft
-            className="w-6 h-6 cursor-pointer text-white"
-            onClick={() => navigate(-1)}
-          />
+          <BackButton onClick={() => navigate(-1)} />
         </div>
 
         <div

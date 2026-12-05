@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import dp from "../assets/dp.jpg";
@@ -8,6 +7,7 @@ import { serverUrl } from "../App";
 import { setProfileData, setUserData } from "../redux/userSlice";
 import { ClipLoader } from "react-spinners";
 import { IoCheckmark, IoChevronDown } from "react-icons/io5";
+import BackButton from "../components/BackButton";
 const EditProfile = () => {
   const { userData } = useSelector((state) => state.user);
   const navigate = useNavigate();
@@ -87,8 +87,7 @@ const EditProfile = () => {
   return (
     <div className="vybe-page w-full min-h-[100vh] pb-5 bg-[#09090f] flex items-center flex-col gap-[20px]">
       <div className="  w-full h-[80px] flex items-center gap-[20px] px-[20px]">
-        <FaArrowLeft
-          className="w-[25px] h-[25px] cursor-pointer  text-white"
+        <BackButton
           onClick={() => navigate(`/profile/${userData?.userName}`)}
         />
         <h1 className="text-white text-[22px] font-semibold">Edit Profile</h1>
